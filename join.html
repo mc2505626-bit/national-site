@@ -1,106 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Join Movement</title>
-
-<style>
-body{
-  margin:0;
-  height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-family:Arial, Helvetica, sans-serif;
-  background:linear-gradient(135deg,#ff9933,#ffffff,#138808);
-}
-
-.card{
-  background:rgba(255,255,255,0.85);
-  backdrop-filter:blur(10px);
-  padding:40px;
-  border-radius:18px;
-  box-shadow:0 20px 50px rgba(0,0,0,0.2);
-  width:350px;
-  text-align:center;
-  animation:fadeIn 0.8s ease;
-}
-
-h2{
-  margin-bottom:25px;
-}
-
-input{
-  width:100%;
-  padding:12px;
-  margin:10px 0;
-  border-radius:10px;
-  border:none;
-  background:#eef3ff;
-  font-size:14px;
-}
-
-button{
-  width:100%;
-  padding:12px;
-  margin-top:15px;
-  border:none;
-  border-radius:30px;
-  background:#138808;
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
-  transition:0.3s;
-}
-
-button:hover{
-  transform:scale(1.05);
-  box-shadow:0 5px 15px rgba(0,0,0,0.3);
-}
-
-@keyframes fadeIn{
-  from{opacity:0; transform:translateY(20px);}
-  to{opacity:1; transform:translateY(0);}
-}
-</style>
+  <title>Join Movement</title>
+  <style>
+    body {font-family: Arial; background: linear-gradient(90deg,#ff9933,#ffffff,#138808);}
+    .box {width:350px;margin:100px auto;padding:30px;background:white;border-radius:10px;text-align:center;}
+    input,button {width:100%;padding:10px;margin:10px 0;}
+    button {background:green;color:white;border:none;}
+  </style>
 </head>
-
 <body>
-
-<div class="card">
-  <h2>Join The Movement</h2>
-
-  <form id="joinForm">
-    <input type="text" name="name" placeholder="Full Name" required />
-    <input type="email" name="email" placeholder="Email Address" required />
-    <input type="text" name="state" placeholder="State" required />
-    <button type="submit">Become Member</button>
-  </form>
-</div>
+  <div class="box">
+    <h2>Join The Movement</h2>
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="text" id="state" placeholder="State" required>
+    <button onclick="submitForm()">Become Member</button>
+    <p id="msg"></p>
+  </div>
 
 <script>
-document.getElementById("joinForm").addEventListener("submit", async function(e){
-  e.preventDefault();
-
-  const formData = new FormData(this);
-
+function submitForm(){
   const data = {
-    name: formData.get("name"),
-    email: formData.get("email"),
-    state: formData.get("state")
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    state: document.getElementById("state").value
   };
 
-  const res = await fetch("http://localhost:3000/join", {
+  fetch("https://script.google.com/macros/s/AKfycbzhQn4nuWHU4vINFfpkQJ2c-MFcAESH6WjAk29oXZVJebENdgWWPzJbsUaasqp0aPqz/exec", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data)
+  })
+  .then(res => res.text())
+  .then(() => {
+    document.getElementById("msg").innerHTML = "Joined Successfully!";
   });
-
-  const msg = await res.text();
-  alert(msg);
-});
+}
 </script>
-
 </body>
 </html>
