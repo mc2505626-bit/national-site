@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Join Movement</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial, Helvetica, sans-serif;
+  background:linear-gradient(135deg,#ff9933,#ffffff,#138808);
+}
+
+.card{
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(10px);
+  padding:40px;
+  border-radius:18px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.2);
+  width:350px;
+  text-align:center;
+  animation:fadeIn 0.8s ease;
+}
+
+h2{
+  margin-bottom:25px;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:10px;
+  border:none;
+  background:#eef3ff;
+  font-size:14px;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:15px;
+  border:none;
+  border-radius:30px;
+  background:#138808;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Join The Movement</h2>
+
+  <form id="joinForm">
+    <input type="text" name="name" placeholder="Full Name" required />
+    <input type="email" name="email" placeholder="Email Address" required />
+    <input type="text" name="state" placeholder="State" required />
+    <button type="submit">Become Member</button>
+  </form>
+</div>
+
+<script>
+document.getElementById("joinForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+
+  const formData = new FormData(this);
+
+  const data = {
+    name: formData.get("name"),
+    email: formData.get("email"),
+    state: formData.get("state")
+  };
+
+  const res = await fetch("http://localhost:3000/join", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+
+  const msg = await res.text();
+  alert(msg);
+});
+</script>
+
+</body>
+</html>

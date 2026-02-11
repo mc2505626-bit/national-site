@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<style>
+body{font-family:Arial; text-align:center; padding:50px;}
+input, textarea{width:300px; padding:10px; margin:10px;}
+button{padding:10px 20px; background:#ff9933; color:white; border:none;}
+</style>
+</head>
+<body>
+
+<h2>Post News</h2>
+
+<input type="text" id="title" placeholder="News Title"><br>
+<textarea id="content" placeholder="News Content"></textarea><br>
+<button onclick="postNews()">Post News</button>
+
+<script>
+async function postNews(){
+  const title = document.getElementById("title").value;
+  const content = document.getElementById("content").value;
+
+  if(!title || !content){
+    alert("All fields required!");
+    return;
+  }
+
+  const res = await fetch("http://localhost:3000/add-news",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({title,content})
+  });
+
+  const msg = await res.text();
+  alert(msg);
+}
+</script>
+
+</body>
+</html>

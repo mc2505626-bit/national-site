@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>National Movement</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter;background:#0b0f19;color:white}
+
+/* NAV */
+header{position:fixed;width:100%;top:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);padding:18px 60px;display:flex;justify-content:space-between;z-index:1000}
+nav a{color:#eee;margin-left:25px;text-decoration:none;font-weight:500}
+nav a:hover{color:#ff9933}
+
+/* HERO */
+.hero{
+height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;
+background:url('https://images.unsplash.com/photo-1617201951238-3f6e7a29e494') center/cover no-repeat}
+.hero::after{
+content:"";position:absolute;inset:0;
+background:linear-gradient(90deg,rgba(255,153,51,.4),rgba(255,255,255,.2),rgba(19,136,8,.4))}
+.hero-content{position:relative;z-index:2}
+.hero h1{font-size:72px;font-weight:800;background:linear-gradient(90deg,#ff9933,#fff,#138808);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:22px;margin-top:15px;color:#ddd}
+
+/* BUTTONS */
+.btn{display:inline-block;margin:25px 15px;padding:15px 30px;border-radius:40px;background:linear-gradient(90deg,#ff9933,#fff,#138808);color:black;text-decoration:none;font-weight:600}
+
+/* SECTION */
+.section{padding:120px 60px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px}
+.card{background:rgba(255,255,255,.05);padding:30px;border-radius:12px;transition:.4s}
+.card:hover{transform:translateY(-8px);box-shadow:0 0 25px rgba(255,153,51,.5)}
+
+/* NEWS GRID */
+.news-grid{display:grid;grid-template-columns:2fr 1fr;gap:40px}
+.news-card{background:#111;padding:20px;border-radius:10px;margin-bottom:20px}
+
+/* COUNTERS */
+.counter{font-size:50px;color:#ff9933;font-weight:800}
+
+/* VIDEO BANNER */
+.video{position:relative;height:400px;overflow:hidden}
+.video video{width:100%;filter:brightness(.5)}
+.video h2{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:40px}
+
+/* FOOTER */
+footer{padding:50px;background:#05070c;margin-top:60px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>National Movement</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="leaders.html">Leadership</a>
+<a href="news.html">News</a>
+<a href="join.html">Join</a>
+<a href="donate.html">Donate</a>
+<a href="admin.html">Admin</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<h1>One Nation. One Vision.</h1>
+<p>Empowering citizens. Strengthening democracy. Building a developed nation.</p>
+<a href="join.html" class="btn">Join Now</a>
+<a href="donate.html" class="btn">Support Us</a>
+</div>
+</section>
+
+<section class="section">
+<h2>Our Impact</h2>
+<div class="cards">
+<div class="card"><div class="counter" data-target="5000000">0</div><p>Volunteers</p></div>
+<div class="card"><div class="counter" data-target="2500">0</div><p>Events Conducted</p></div>
+<div class="card"><div class="counter" data-target="28">0</div><p>States Reached</p></div>
+</div>
+</section>
+
+<section class="section">
+<h2>Guiding Inspirations</h2>
+<div class="cards">
+<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d1/Portrait_Gandhi.jpg" width="100%"><h3>Mahatma Gandhi</h3></div>
+<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/3/36/Bhagat_Singh_1929.jpg" width="100%"><h3>Bhagat Singh</h3></div>
+<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Subhas_Chandra_Bose_NRB.jpg" width="100%"><h3>Subhas Chandra Bose</h3></div>
+<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Sardar_Patel.jpg" width="100%"><h3>Sardar Patel</h3></div>
+</div>
+</section>
+
+<section class="video">
+<video autoplay muted loop>
+<source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+</video>
+<h2>Voices of the Nation</h2>
+</section>
+
+<section class="section">
+<h2>Latest News</h2>
+<div id="newsList"></div>
+</section>
+
+<footer>© 2026 National Movement</footer>
+
+<script>
+document.querySelectorAll('.counter').forEach(c=>{
+let update=()=>{let t=+c.dataset.target;let n=+c.innerText;let inc=t/200;
+if(n<t){c.innerText=Math.ceil(n+inc);setTimeout(update,10)}else c.innerText=t}
+update();
+});
+
+let news=JSON.parse(localStorage.getItem("news"))||[];
+let list=document.getElementById("newsList");
+news.forEach(n=>list.innerHTML+=`<div class='news-card'><h3>${n.title}</h3><p>${n.content}</p></div>`);
+</script>
+
+</body>
+</html>
